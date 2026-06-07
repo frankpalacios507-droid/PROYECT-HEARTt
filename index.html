@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dentro de Mi Corazón</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts: Cormorant Garamond (display) + Lato (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============================================================
+       PANTALLA DE LOGIN
+  ============================================================ -->
+  <section id="login-screen" class="screen active">
+    <canvas id="login-canvas"></canvas>
+    <div class="login-stage">
+      <div class="login-panel" id="login-panel">
+        <div class="login-logo">
+          <svg viewBox="0 0 40 36" xmlns="http://www.w3.org/2000/svg" class="login-heart-icon">
+            <defs><radialGradient id="lhg" cx="50%" cy="35%"><stop offset="0%" stop-color="#ff9ebc"/><stop offset="100%" stop-color="#c0143c"/></radialGradient></defs>
+            <path d="M20 33 C10 26 1 20 1 11 C1 5 5 1 10 1 C13.5 1 17 3 20 7 C23 3 26.5 1 30 1 C35 1 39 5 39 11 C39 20 30 26 20 33Z" fill="url(#lhg)"/>
+          </svg>
+          <h1 class="login-title">Dentro de Mi Corazón</h1>
+          <p class="login-subtitle">Acceso unico</p>
+        </div>
+        <div class="login-form">
+          <div class="login-field">
+            <label class="login-label">Usuario</label>
+            <input class="login-input" id="login-user" type="text" autocomplete="off" placeholder="El nombre de mi hijito" spellcheck="false"/>
+          </div>
+          <div class="login-field">
+            <label class="login-label">Contraseña</label>
+            <input class="login-input" id="login-pass" type="password" autocomplete="off" placeholder="El nombre de tu hijita"/>
+          </div>
+          <p class="login-error" id="login-error"></p>
+          <button class="login-btn" id="login-btn">Entrar</button>
+        </div>
+      </div>
+      <div class="login-divider">
+        <div class="login-divider-line"></div>
+        <span class="login-divider-heart">&#x2665;</span>
+        <div class="login-divider-line"></div>
+      </div>
+      <div class="door-panel" id="door-panel">
+        <div class="door-frame">
+          <div class="door-wrap" id="door-wrap">
+            <div class="door-leaf" id="door-leaf">
+              <div class="door-panel-top"></div>
+              <div class="door-panel-bot"></div>
+              <div class="door-knob-wrap"><div class="door-knob" id="door-knob"></div></div>
+              <div class="door-deco-heart">&#x2665;</div>
+            </div>
+            <div class="door-interior" id="door-interior">
+              <div class="door-interior-glow"></div>
+              <span class="door-interior-text">Bienvenida</span>
+            </div>
+          </div>
+          <div class="door-keyhole" id="door-keyhole">
+            <svg viewBox="0 0 24 36" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="10" r="7" fill="none" stroke="#f5c87a" stroke-width="2"/>
+              <rect x="9" y="14" width="6" height="16" rx="3" fill="#f5c87a"/>
+            </svg>
+          </div>
+        </div>
+        <p class="door-hint">arrastra la llave a la puerta</p>
+      </div>
+    </div>
+    <div class="key-float" id="key-float" aria-hidden="true">
+      <svg viewBox="0 0 80 30" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="kg" cx="30%" cy="40%">
+            <stop offset="0%" stop-color="#fff5c0"/>
+            <stop offset="60%" stop-color="#f5c87a"/>
+            <stop offset="100%" stop-color="#c8963c"/>
+          </radialGradient>
+          <filter id="kglow"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <circle cx="14" cy="15" r="11" fill="none" stroke="url(#kg)" stroke-width="3.5" filter="url(#kglow)"/>
+        <circle cx="14" cy="15" r="5" fill="url(#kg)" filter="url(#kglow)"/>
+        <rect x="23" y="13" width="44" height="4" rx="2" fill="url(#kg)" filter="url(#kglow)"/>
+        <rect x="52" y="17" width="4" height="7" rx="1.5" fill="url(#kg)"/>
+        <rect x="61" y="17" width="4" height="5" rx="1.5" fill="url(#kg)"/>
+        <rect x="70" y="17" width="4" height="8" rx="1.5" fill="url(#kg)"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PANTALLA DE INTRODUCCIÓN
+  ============================================================ -->
+  <section id="intro" class="screen">
+    <canvas id="intro-canvas"></canvas>
+
+    <!-- Texto typewriter (arriba del corazón) -->
+    <div class="intro-text-wrap">
+      <p class="intro-quote" id="intro-typewriter"></p>
+    </div>
+
+    <!-- Corazón 3D latiendo — ES el botón de entrada -->
+    <button class="intro-heart-wrap" id="btn-enter" aria-label="Toca mi corazón para entrar">
+      <svg id="heart-svg" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="hg" cx="50%" cy="40%">
+            <stop offset="0%" stop-color="#ff9ebc"/>
+            <stop offset="60%" stop-color="#e8174b"/>
+            <stop offset="100%" stop-color="#8b0024"/>
+          </radialGradient>
+          <filter id="hglow">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <path class="heart-path" filter="url(#hglow)"
+          d="M100 160 C60 130 10 100 10 60 C10 30 30 10 55 10 C70 10 85 20 100 35 C115 20 130 10 145 10 C170 10 190 30 190 60 C190 100 140 130 100 160Z"
+          fill="url(#hg)"/>
+      </svg>
+      <span class="heart-hint">toca mi corazón</span>
+    </button>
+  </section>
+
+  <!-- ============================================================
+       MAPA PRINCIPAL DEL CORAZÓN
+  ============================================================ -->
+  <section id="heart-map" class="screen">
+    <canvas id="map-canvas"></canvas>
+
+    <div class="map-center">
+       <!-- Título encima del corazón -->
+      <p class="map-title">Every Breath You Take</p>
+      <!-- Corazón SVG grande interactivo -->
+      <svg id="map-heart" viewBox="0 0 500 460" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="mhg" cx="50%" cy="40%">
+            <stop offset="0%" stop-color="#ff6b9d"/>
+            <stop offset="70%" stop-color="#c0143c"/>
+            <stop offset="100%" stop-color="#6b0020"/>
+          </radialGradient>
+          <filter id="mhglow">
+            <feGaussianBlur stdDeviation="8" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+          <!-- Clip para zonas internas -->
+          <clipPath id="heartClip">
+            <path d="M250 410 C140 350 20 270 20 150 C20 70 70 20 135 20 C170 20 205 40 250 80 C295 40 330 20 365 20 C430 20 480 70 480 150 C480 270 360 350 250 410Z"/>
+          </clipPath>
+        </defs>
+        <!-- Corazón base -->
+        <path id="map-heart-path" filter="url(#mhglow)"
+          d="M250 410 C140 350 20 270 20 150 C20 70 70 20 135 20 C170 20 205 40 250 80 C295 40 330 20 365 20 C430 20 480 70 480 150 C480 270 360 350 250 410Z"
+          fill="url(#mhg)" opacity="0.9"/>
+
+        <!-- Zonas interactivas (hitboxes) -->
+        <!-- ARRIBA -->
+        <circle class="zone" data-zone="top" cx="250" cy="90" r="55" fill="transparent"/>
+        <!-- IZQUIERDA -->
+        <circle class="zone" data-zone="left" cx="110" cy="220" r="55" fill="transparent"/>
+        <!-- CENTRO -->
+        <circle class="zone" data-zone="center" cx="250" cy="230" r="55" fill="transparent"/>
+        <!-- DERECHA -->
+        <circle class="zone" data-zone="right" cx="390" cy="220" r="55" fill="transparent"/>
+        <!-- ABAJO -->
+        <circle class="zone" data-zone="bottom" cx="250" cy="360" r="55" fill="transparent"/>
+
+        <!-- Indicadores de zona (puntos brillantes) -->
+        <circle class="zone-dot" data-zone="top"    cx="250" cy="90"  r="8"/>
+        <circle class="zone-dot" data-zone="left"   cx="110" cy="220" r="8"/>
+        <circle class="zone-dot" data-zone="center" cx="250" cy="230" r="8"/>
+        <circle class="zone-dot" data-zone="right"  cx="390" cy="220" r="8"/>
+        <circle class="zone-dot" data-zone="bottom" cx="250" cy="360" r="8"/>
+      </svg>
+
+      <!-- Tooltip de zona -->
+      <div id="zone-tooltip" class="zone-tooltip hidden"></div>
+    </div>
+
+    <!-- Botón volver (aparece en ubicaciones) -->
+    <button id="btn-back" class="btn-back hidden">← Volver al corazón</button>
+  </section>
+
+  <!-- ============================================================
+       UBICACIONES (se renderizan sobre el mapa)
+  ============================================================ -->
+
+  <!-- ── ARRIBA: Nuestros Recuerdos ── -->
+  <section id="loc-top" class="location hidden">
+    <canvas class="loc-canvas" id="canvas-top"></canvas>
+    <button class="btn-back-loc" id="btn-back-top" aria-label="Volver al corazón">&#8592; Volver al corazón</button>
+    <div class="loc-header">
+      <h2 class="loc-title">Nuestros Recuerdos</h2>
+      <p class="loc-subtitle">Una caja llena de momentos que atesoro</p>
+    </div>
+    <div class="polaroid-room" id="polaroid-room">
+      <!-- Las polaroids se generan en JS -->
+    </div>
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox hidden">
+      <div class="lightbox-inner">
+        <img id="lightbox-img" src="" alt=""/>
+        <p id="lightbox-desc" class="lightbox-desc"></p>
+        <span id="lightbox-date" class="lightbox-date"></span>
+        <button class="lightbox-close" id="lightbox-close">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── IZQUIERDA: Las Cartas ── -->
+  <section id="loc-left" class="location hidden">
+    <canvas class="loc-canvas" id="canvas-left"></canvas>
+    <button class="btn-back-loc" id="btn-back-left" aria-label="Volver al corazón">&#8592; Volver al corazón</button>
+    <div class="loc-header">
+      <h2 class="loc-title">Las Cartas que Nunca Dejé de Escribir</h2>
+      <p class="loc-subtitle">Secretos guardados dentro de mi corazón</p>
+    </div>
+    <div class="letters-room" id="letters-room">
+      <!-- Sobres generados en JS -->
+    </div>
+    <!-- Modal de carta -->
+    <div id="letter-modal" class="letter-modal hidden">
+      <div class="letter-paper">
+        <div class="letter-header-deco">❤</div>
+        <p id="letter-content" class="letter-content"></p>
+        <button class="letter-close" id="letter-close">Cerrar carta</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CENTRO: El Origen ── -->
+  <section id="loc-center" class="location hidden">
+    <canvas class="loc-canvas" id="canvas-center"></canvas>
+    <button class="btn-back-loc" id="btn-back-center" aria-label="Volver al corazón">&#8592; Volver al corazón</button>
+    <div class="loc-header">
+      <h2 class="loc-title">El Lugar donde Todo Comenzó</h2>
+      <p class="loc-subtitle">El núcleo de nuestra historia</p>
+    </div>
+    <!-- Núcleo brillante -->
+    <div class="nucleus-wrap">
+      <div class="nucleus" id="nucleus">
+        <div class="nucleus-core"></div>
+        <div class="nucleus-ring ring1"></div>
+        <div class="nucleus-ring ring2"></div>
+        <div class="nucleus-ring ring3"></div>
+      </div>
+    </div>
+    <!-- Línea temporal -->
+    <div class="timeline-wrap" id="timeline-wrap">
+      <!-- Ítems generados en JS -->
+    </div>
+  </section>
+
+  <!-- ── DERECHA: Los Sueños ── -->
+  <section id="loc-right" class="location hidden">
+    <canvas class="loc-canvas" id="canvas-right"></canvas>
+    <button class="btn-back-loc" id="btn-back-right" aria-label="Volver al corazón">&#8592; Volver al corazón</button>
+    <div class="loc-header">
+      <h2 class="loc-title">Lo que Sueño Contigo</h2>
+      <p class="loc-subtitle">Constelaciones de un futuro que imaginamos juntos</p>
+    </div>
+    <div class="dreams-room" id="dreams-room">
+      <!-- Constelaciones / sueños generados en JS -->
+    </div>
+  </section>
+
+  <!-- ── ABAJO: La Canción (Karaoke) ── -->
+  <section id="loc-bottom" class="location hidden">
+    <canvas class="loc-canvas" id="canvas-bottom"></canvas>
+    <button class="btn-back-loc" id="btn-back-bottom" aria-label="Volver al corazón">&#8592; Volver al corazón</button>
+
+    <!-- Audio oculto -->
+    <audio id="song-audio" src="musica1.mp3" preload="auto"></audio>
+
+    <!-- UI karaoke -->
+    <div class="karaoke-wrap" id="karaoke-wrap">
+      <div class="karaoke-header">
+        <h2 class="loc-title">La Canción</h2>
+        <p class="karaoke-song-name">Iris · Goo Goo Dolls</p>
+      </div>
+
+      <!-- Líneas activas -->
+      <div class="karaoke-stage" id="karaoke-stage">
+        <div class="karaoke-line-en" id="karaoke-en"></div>
+        <div class="karaoke-line-es" id="karaoke-es"></div>
+      </div>
+
+      <!-- Mensaje especial (oculto por defecto) -->
+      <div class="karaoke-special" id="karaoke-special"></div>
+
+      <!-- Controles -->
+      <div class="karaoke-controls">
+        <button class="kctrl-btn" id="kbtn-play">&#9654; Iniciar</button>
+        <button class="kctrl-btn kctrl-rewind" id="kbtn-rewind" title="Rebobinar">&#8634; Reiniciar</button>
+        <div class="kctrl-progress-wrap" id="kctrl-progress-wrap">
+          <div class="kctrl-progress-bar" id="kctrl-progress"></div>
+        </div>
+        <span class="kctrl-time" id="kctrl-time">0:00</span>
+        <div class="kctrl-volume-wrap">
+          <span class="kctrl-vol-icon" id="kctrl-vol-icon">&#128266;</span>
+          <input type="range" class="kctrl-volume" id="kctrl-volume" min="0" max="1" step="0.05" value="0.17"/>
+        </div>
+      </div>
+
+      <!-- Fotos especiales del acto -->
+      <div class="act-photos" id="act-photos"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CRÉDITOS FINALES
+  ============================================================ -->
+  <section id="credits" class="screen hidden">
+    <canvas id="credits-canvas"></canvas>
+    <div class="credits-content" id="credits-content">
+      <!-- Generado en JS -->
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PANTALLA FINAL
+  ============================================================ -->
+  <section id="final-screen" class="screen hidden">
+    <p class="final-quote" id="final-typewriter"></p>
+  </section>
+
+  <!-- ============================================================
+       OVERLAY DE TRANSICIÓN
+  ============================================================ -->
+  <div id="transition-overlay" class="transition-overlay"></div>
+
+  <!-- Cursor personalizado -->
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <svg viewBox="0 0 30 28" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="cg" cx="50%" cy="35%">
+          <stop offset="0%" stop-color="#ffb3cb"/>
+          <stop offset="100%" stop-color="#c0143c"/>
+        </radialGradient>
+      </defs>
+      <path d="M15 25 C8 20 1 14 1 8 C1 4 4 1 8 1 C10.5 1 12.8 2.5 15 5 C17.2 2.5 19.5 1 22 1 C26 1 29 4 29 8 C29 14 22 20 15 25Z"
+            fill="url(#cg)" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <!-- Audio de ambiente (música al entrar) — usa musica1.mp3 como fondo suave -->
+  <audio id="ambient-audio" src="musica.mp3" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

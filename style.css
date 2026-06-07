@@ -1,0 +1,1386 @@
+/* ================================================================
+   DENTRO DE MI CORAZÓN — style.css
+   Experiencia cinematográfica romántica
+   ================================================================ */
+
+/* ── Variables globales ── */
+:root {
+  --c-bg:        #0a0007;
+  --c-deep:      #120010;
+  --c-crimson:   #c0143c;
+  --c-rose:      #e8174b;
+  --c-pink:      #ff6b9d;
+  --c-blush:     #ffb3cb;
+  --c-gold:      #f5c87a;
+  --c-cream:     #fff5e6;
+  --c-text:      #f0e6ee;
+  --c-muted:     #9a7a8a;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'Lato', 'Helvetica Neue', sans-serif;
+
+  --trans-slow:   1.2s cubic-bezier(.4,0,.2,1);
+  --trans-med:    0.6s cubic-bezier(.4,0,.2,1);
+  --trans-fast:   0.3s ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  cursor: none;   /* ocultamos el cursor nativo en toda la página */
+}
+
+/* ================================================================
+   PANTALLAS Y UBICACIONES — sistema de visibilidad
+================================================================ */
+.screen, .location {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: opacity var(--trans-slow), transform var(--trans-slow);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+.screen.active, .location.active {
+  opacity: 1;
+  pointer-events: all;
+}
+.screen.hidden, .location.hidden {
+  display: none;
+}
+
+/* Canvas de fondo para cada sección */
+.loc-canvas, #intro-canvas, #map-canvas, #credits-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+}
+
+/* ================================================================
+   OVERLAY DE TRANSICIÓN CINEMATOGRÁFICA
+================================================================ */
+.transition-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--c-bg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: opacity 0.8s ease;
+}
+.transition-overlay.fade-in  { opacity: 1; pointer-events: all; }
+.transition-overlay.fade-out { opacity: 0; }
+
+/* ================================================================
+   INTRO
+================================================================ */
+#intro { background: var(--c-bg); z-index: 2; }
+
+/* ── Texto intro (encima del corazón) ── */
+.intro-text-wrap {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 1.5rem;
+  max-width: 680px;
+  margin-bottom: 1rem;
+}
+.intro-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.8vw, 1.9rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--c-cream);
+  text-shadow: 0 0 30px rgba(255,120,160,.5);
+  min-height: 3.5rem;
+}
+.intro-quote::after {
+  content: '|';
+  animation: blink .7s step-end infinite;
+  color: var(--c-pink);
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── Corazón = botón ── */
+.intro-heart-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .8rem;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: none;          /* usamos cursor personalizado */
+  outline: none;
+  /* Animación latido permanente */
+  animation: heartbeat 1.4s ease-in-out infinite;
+  filter: drop-shadow(0 0 40px rgba(200,20,60,.7));
+  transition: filter .3s;
+}
+.intro-heart-wrap svg {
+  width: min(260px, 50vw);
+  display: block;
+}
+.intro-heart-wrap:hover {
+  filter: drop-shadow(0 0 70px rgba(255,80,120,1));
+  animation-play-state: running;
+}
+.intro-heart-wrap:active {
+  transform: scale(.93);
+}
+/* Pista de texto debajo del corazón */
+.heart-hint {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(.8rem, 2vw, 1rem);
+  color: rgba(255,179,203,.55);
+  letter-spacing: .12em;
+  transition: color .4s, opacity .4s;
+  animation: hint-pulse 2.5s ease-in-out infinite;
+}
+.intro-heart-wrap:hover .heart-hint {
+  color: rgba(255,179,203,.9);
+}
+@keyframes hint-pulse {
+  0%,100% { opacity: .5; }
+  50%     { opacity: 1;  }
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1);    filter: drop-shadow(0 0 40px rgba(200,20,60,.7)); }
+  15%     { transform: scale(1.11); filter: drop-shadow(0 0 70px rgba(255,80,120,.9)); }
+  30%     { transform: scale(1);    }
+  45%     { transform: scale(1.06); filter: drop-shadow(0 0 55px rgba(255,80,120,.8)); }
+  60%     { transform: scale(1);    }
+}
+
+/* Latido acelerado durante los 7s de entrada */
+.heart-beating-fast {
+  animation: heartbeat-fast 0.7s ease-in-out infinite !important;
+  filter: drop-shadow(0 0 80px rgba(255,80,120,1)) !important;
+}
+@keyframes heartbeat-fast {
+  0%,100% { transform: scale(1);    filter: drop-shadow(0 0 50px rgba(200,20,60,.8)); }
+  20%     { transform: scale(1.18); filter: drop-shadow(0 0 90px rgba(255,80,120,1)); }
+  40%     { transform: scale(1);    }
+  60%     { transform: scale(1.12); filter: drop-shadow(0 0 75px rgba(255,80,120,.9)); }
+  80%     { transform: scale(1);    }
+}
+
+/* ================================================================
+   MAPA DEL CORAZÓN
+================================================================ */
+#heart-map { background: var(--c-bg); }
+
+.map-center {
+  position: relative;
+  z-index: 2;
+  width: min(500px, 90vw);
+}
+
+#map-heart {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 50px rgba(192,20,60,.6));
+  animation: map-pulse 2.5s ease-in-out infinite;
+  transition: filter var(--trans-med);
+}
+@keyframes map-pulse {
+  0%,100% { filter: drop-shadow(0 0 50px rgba(192,20,60,.6)); }
+  50%     { filter: drop-shadow(0 0 80px rgba(255,107,157,.8)); }
+}
+
+/* Puntos de zona */
+.zone-dot {
+  fill: rgba(255,180,200,.9);
+  filter: url(#mhglow);
+  animation: zone-pulse 2s ease-in-out infinite;
+  cursor: pointer;
+  transition: r .3s ease;
+}
+.zone-dot:hover { r: 12; fill: #fff; }
+@keyframes zone-pulse {
+  0%,100% { opacity: .8; }
+  50%     { opacity: 1; }
+}
+
+/* Zona hitbox */
+.zone {
+  cursor: pointer;
+  transition: all .3s;
+}
+.zone:hover ~ .zone-dot { r: 14; }
+
+/* Tooltip */
+.zone-tooltip {
+  position: absolute;
+  background: rgba(10,0,7,.85);
+  border: 1px solid rgba(255,107,157,.3);
+  backdrop-filter: blur(10px);
+  color: var(--c-blush);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  padding: .5rem 1.2rem;
+  border-radius: 30px;
+  pointer-events: none;
+  transform: translate(-50%, -130%);
+  white-space: nowrap;
+  transition: opacity .3s;
+  box-shadow: 0 0 20px rgba(200,20,60,.3);
+}
+.zone-tooltip.hidden { opacity: 0; }
+
+/* Botón volver */
+.btn-back {
+  position: fixed;
+  top: 1.5rem; left: 1.5rem;
+  z-index: 100;
+  background: rgba(10,0,7,.7);
+  border: 1px solid rgba(255,107,157,.3);
+  color: var(--c-blush);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  padding: .5rem 1.3rem;
+  border-radius: 30px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all var(--trans-fast);
+}
+.btn-back:hover {
+  background: rgba(192,20,60,.2);
+  border-color: var(--c-pink);
+  color: #fff;
+}
+.btn-back.hidden { display: none; }
+
+/* ================================================================
+   CABECERA DE UBICACIONES
+================================================================ */
+.loc-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1rem .5rem;
+  flex-shrink: 0;
+}
+.loc-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 4vw, 2.8rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--c-cream);
+  text-shadow: 0 0 40px rgba(255,107,157,.5);
+  letter-spacing: .04em;
+  margin-bottom: .3rem;
+}
+.loc-subtitle {
+  font-size: .9rem;
+  color: var(--c-muted);
+  letter-spacing: .08em;
+}
+
+/* ================================================================
+   UBICACIÓN SUPERIOR — POLAROIDS
+================================================================ */
+#loc-top { background: #0d0508; overflow: hidden; }
+
+.polaroid-room {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+}
+
+.polaroid {
+  position: absolute;
+  background: #fff9f0;
+  padding: 10px 10px 34px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.08);
+  cursor: pointer;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s ease, z-index 0s;
+  will-change: transform;
+}
+.polaroid:hover {
+  transform: scale(1.1) rotate(0deg) !important;
+  box-shadow: 0 20px 60px rgba(0,0,0,.8), 0 0 30px rgba(255,107,157,.3);
+  z-index: 10 !important;
+}
+.polaroid img {
+  width: 100%; aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  filter: saturate(.85) contrast(1.05);
+}
+.polaroid .pol-caption {
+  font-family: 'Lato', cursive;
+  font-size: .7rem;
+  color: #444;
+  text-align: center;
+  margin-top: 6px;
+  letter-spacing: .04em;
+}
+/* Animación flotante por polaroid */
+.polaroid.float-a { animation: float-a 5s ease-in-out infinite; }
+.polaroid.float-b { animation: float-b 6s ease-in-out infinite; }
+.polaroid.float-c { animation: float-c 4.5s ease-in-out infinite; }
+@keyframes float-a { 0%,100%{margin-top:0} 50%{margin-top:-8px} }
+@keyframes float-b { 0%,100%{margin-top:0} 50%{margin-top: 6px} }
+@keyframes float-c { 0%,100%{margin-top:0} 50%{margin-top:-5px} }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(5,0,3,.92);
+  backdrop-filter: blur(12px);
+  z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadein .4s ease;
+}
+.lightbox.hidden { display: none; }
+.lightbox-inner {
+  position: relative;
+  max-width: min(520px, 90vw);
+  text-align: center;
+}
+.lightbox-inner img {
+  width: 100%; border-radius: 4px;
+  box-shadow: 0 0 60px rgba(255,107,157,.3);
+}
+.lightbox-desc {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--c-cream);
+  margin-top: 1rem;
+}
+.lightbox-date { color: var(--c-muted); font-size: .8rem; margin-top: .3rem; display: block; }
+.lightbox-close {
+  position: absolute; top: -16px; right: -16px;
+  background: var(--c-crimson); color: #fff;
+  border: none; width: 32px; height: 32px; border-radius: 50%;
+  cursor: pointer; font-size: 1rem; line-height: 32px;
+  transition: background var(--trans-fast);
+}
+.lightbox-close:hover { background: var(--c-rose); }
+
+/* ================================================================
+   UBICACIÓN IZQUIERDA — CARTAS
+================================================================ */
+#loc-left { background: #090408; overflow: hidden; }
+
+.letters-room {
+  position: relative;
+  z-index: 2;
+  width: 100%; flex: 1;
+  overflow: hidden;
+}
+
+.envelope {
+  position: absolute;
+  width: clamp(80px,14vw,130px);
+  cursor: pointer;
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1), filter .3s;
+  filter: drop-shadow(0 4px 16px rgba(0,0,0,.6));
+}
+.envelope:hover {
+  transform: scale(1.15) rotate(0deg) !important;
+  filter: drop-shadow(0 0 24px rgba(255,107,157,.5));
+  z-index: 10;
+}
+.envelope svg { width: 100%; height: auto; }
+.envelope .env-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(.55rem,.9vw,.75rem);
+  color: var(--c-blush);
+  text-align: center;
+  margin-top: 4px;
+}
+/* Animación flotante de sobres */
+.envelope.float-a { animation: float-a 4s ease-in-out infinite; }
+.envelope.float-b { animation: float-b 5.5s ease-in-out infinite; }
+.envelope.float-c { animation: float-c 3.8s ease-in-out infinite; }
+
+/* Modal carta */
+.letter-modal {
+  position: fixed; inset: 0;
+  background: rgba(5,0,3,.88);
+  backdrop-filter: blur(14px);
+  z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  animation: fadein .5s ease;
+}
+.letter-modal.hidden { display: none; }
+.letter-paper {
+  background: linear-gradient(135deg, #fdf6e8 0%, #fbecd0 100%);
+  max-width: min(480px, 88vw);
+  padding: 2.5rem 2rem;
+  border-radius: 2px;
+  box-shadow: 0 20px 80px rgba(0,0,0,.7), 0 0 0 1px rgba(200,150,80,.2);
+  text-align: center;
+  position: relative;
+  animation: letter-unfold .6s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes letter-unfold {
+  from { transform: scale(.6) rotateX(40deg); opacity: 0; }
+  to   { transform: scale(1) rotateX(0deg);  opacity: 1; }
+}
+.letter-header-deco {
+  font-size: 2rem;
+  color: var(--c-crimson);
+  margin-bottom: 1rem;
+}
+.letter-content {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  color: #3a2020;
+  line-height: 1.8;
+}
+.letter-close {
+  margin-top: 1.5rem;
+  background: transparent;
+  border: 1px solid rgba(192,20,60,.4);
+  color: var(--c-crimson);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: .9rem;
+  padding: .4rem 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all var(--trans-fast);
+}
+.letter-close:hover { background: var(--c-crimson); color: #fff; }
+
+/* ================================================================
+   UBICACIÓN CENTRAL — NÚCLEO + TIMELINE
+================================================================ */
+#loc-center { background: #080308; flex-direction: row; flex-wrap: wrap;
+              align-items: flex-start; overflow-y: auto; padding-top: 1rem; }
+
+/* Núcleo energético */
+.nucleus-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  width: min(200px, 38vw);
+  flex-shrink: 0;
+  padding: 1rem;
+  margin: auto 1rem;
+}
+.nucleus { position: relative; width: 120px; height: 120px; }
+.nucleus-core {
+  position: absolute; inset: 25%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffd4e8 0%, #ff6b9d 40%, #c0143c 100%);
+  box-shadow: 0 0 40px rgba(255,107,157,.8), 0 0 80px rgba(192,20,60,.5);
+  animation: core-pulse 2s ease-in-out infinite;
+}
+@keyframes core-pulse {
+  0%,100% { transform: scale(1); box-shadow: 0 0 40px rgba(255,107,157,.8), 0 0 80px rgba(192,20,60,.5); }
+  50%     { transform: scale(1.1); box-shadow: 0 0 60px rgba(255,107,157,1), 0 0 120px rgba(192,20,60,.7); }
+}
+.nucleus-ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(255,107,157,.3);
+  animation: ring-expand 3s ease-in-out infinite;
+}
+.ring1 { inset: 10%; animation-delay: 0s; }
+.ring2 { inset: 0%;  animation-delay: .5s; }
+.ring3 { inset:-15%; animation-delay: 1s; }
+@keyframes ring-expand {
+  0%,100% { opacity: .4; transform: scale(1); }
+  50%     { opacity: .8; transform: scale(1.05); }
+}
+
+/* Timeline */
+.timeline-wrap {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-width: 260px;
+  max-width: 480px;
+  padding: 1rem 1rem 4rem;
+  overflow-y: auto;
+  max-height: 85vh;
+}
+.timeline-wrap::-webkit-scrollbar { width: 3px; }
+.timeline-wrap::-webkit-scrollbar-track { background: transparent; }
+.timeline-wrap::-webkit-scrollbar-thumb { background: rgba(255,107,157,.3); }
+
+.timeline-item {
+  position: relative;
+  padding: 1rem 1rem 1rem 2.5rem;
+  margin-bottom: 1.5rem;
+  border-left: 1px solid rgba(255,107,157,.2);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.timeline-item.visible { opacity: 1; transform: translateX(0); }
+.timeline-item::before {
+  content: '❤';
+  position: absolute; left: -10px; top: 1rem;
+  font-size: .65rem;
+  color: var(--c-rose);
+  background: var(--c-bg);
+  padding: 2px;
+}
+.timeline-item h4 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 400;
+  color: var(--c-blush);
+  margin-bottom: .3rem;
+}
+.timeline-item p {
+  font-size: .85rem;
+  color: var(--c-muted);
+  line-height: 1.6;
+}
+.timeline-item .tl-date {
+  font-size: .72rem;
+  color: rgba(255,107,157,.5);
+  margin-top: .3rem;
+  display: block;
+}
+
+/* ================================================================
+   UBICACIÓN DERECHA — SUEÑOS / CONSTELACIONES
+================================================================ */
+#loc-right { background: #050510; overflow: hidden; }
+
+.dreams-room {
+  position: relative;
+  z-index: 2;
+  width: 100%; flex: 1;
+  overflow: hidden;
+}
+
+.dream-card {
+  position: absolute;
+  background: rgba(10,10,30,.7);
+  border: 1px solid rgba(150,150,255,.2);
+  backdrop-filter: blur(6px);
+  border-radius: 8px;
+  padding: .8rem 1.2rem;
+  max-width: 180px;
+  text-align: center;
+  cursor: default;
+  transition: transform .4s, box-shadow .4s;
+}
+.dream-card:hover {
+  transform: scale(1.08) !important;
+  box-shadow: 0 0 30px rgba(150,150,255,.3);
+}
+.dream-card .dream-icon { font-size: 1.8rem; margin-bottom: .3rem; }
+.dream-card .dream-title {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: .95rem;
+  color: #ccd6ff;
+}
+.dream-card .dream-desc { font-size: .75rem; color: #7070aa; margin-top: .2rem; }
+
+.dream-card.float-a { animation: float-dream-a 6s ease-in-out infinite; }
+.dream-card.float-b { animation: float-dream-b 7s ease-in-out infinite; }
+.dream-card.float-c { animation: float-dream-c 5s ease-in-out infinite; }
+@keyframes float-dream-a { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+@keyframes float-dream-b { 0%,100%{transform:translateY(0)} 50%{transform:translateY( 8px)} }
+@keyframes float-dream-c { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+
+/* ================================================================
+   UBICACIÓN INFERIOR — KARAOKE
+================================================================ */
+#loc-bottom { background: #040208; justify-content: flex-start; overflow: hidden; }
+
+.karaoke-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%; height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem 1rem 1.5rem;
+}
+.karaoke-header { text-align: center; }
+.karaoke-song-name {
+  font-size: .8rem;
+  color: var(--c-muted);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-top: .2rem;
+}
+
+/* Stage de letras */
+.karaoke-stage {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  max-width: 800px;
+  width: 100%;
+}
+
+.karaoke-line-en {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 2.8rem);
+  font-weight: 300;
+  color: #fff;
+  text-shadow: 0 0 30px rgba(255,255,255,.4);
+  line-height: 1.3;
+  margin-bottom: .8rem;
+  /* Efecto karaoke con gradiente */
+  background: linear-gradient(
+    to right,
+    #fff var(--k-progress, 0%),
+    rgba(255,255,255,.35) var(--k-progress, 0%)
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+.karaoke-line-es {
+  font-family: var(--font-display);
+  font-size: clamp(.85rem, 2.5vw, 1.3rem);
+  font-style: italic;
+  color: rgba(255,179,203,.6);
+  line-height: 1.4;
+  transition: opacity .5s ease, transform .5s ease;
+}
+
+/* Clases de animación de transición */
+.kline-exit {
+  opacity: 0 !important;
+  transform: translateY(-16px) !important;
+}
+.kline-enter {
+  animation: kline-in .5s ease forwards;
+}
+@keyframes kline-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Mensaje especial */
+.karaoke-special {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4vw, 2.2rem);
+  font-style: italic;
+  color: var(--c-gold);
+  text-shadow: 0 0 40px rgba(245,200,122,.6);
+  text-align: center;
+  padding: 0 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .8s ease;
+  z-index: 10;
+}
+.karaoke-special.visible { opacity: 1; }
+
+/* Controles */
+.karaoke-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  max-width: 600px;
+}
+.kctrl-btn {
+  background: rgba(192,20,60,.2);
+  border: 1px solid rgba(192,20,60,.5);
+  color: var(--c-blush);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1rem;
+  padding: .4rem 1.4rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all var(--trans-fast);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.kctrl-btn:hover { background: rgba(192,20,60,.4); border-color: var(--c-rose); color: #fff; }
+.kctrl-progress-wrap {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.kctrl-progress-bar {
+  height: 100%;
+  background: linear-gradient(to right, var(--c-crimson), var(--c-pink));
+  width: 0%;
+  transition: width .5s linear;
+}
+.kctrl-time {
+  font-size: .8rem;
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Fotos de acto */
+.act-photos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+.act-photo {
+  position: absolute;
+  opacity: 0;
+  transition: opacity 1.5s ease, transform 8s ease;
+  border-radius: 2px;
+  box-shadow: 0 0 40px rgba(0,0,0,.7);
+}
+.act-photo.visible { opacity: 1; }
+
+/* ================================================================
+   CRÉDITOS FINALES
+================================================================ */
+#credits { background: var(--c-bg); z-index: 5; }
+#credits-canvas { z-index: 0; }
+.credits-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem 1rem;
+  max-width: 600px;
+}
+.credit-phrase {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3.5vw, 1.9rem);
+  font-style: italic;
+  color: var(--c-cream);
+  text-shadow: 0 0 30px rgba(255,107,157,.4);
+  opacity: 0;
+  margin-bottom: 1.5rem;
+  transition: opacity 1.5s ease;
+}
+.credit-phrase.visible { opacity: 1; }
+
+/* ================================================================
+   PANTALLA FINAL
+================================================================ */
+#final-screen { background: #000; z-index: 10; }
+.final-quote {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 4vw, 2.4rem);
+  font-style: italic;
+  font-weight: 300;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255,255,255,.2);
+  text-align: center;
+  padding: 0 2rem;
+  letter-spacing: .03em;
+}
+.final-quote::after {
+  content: '|';
+  animation: blink .7s step-end infinite;
+  color: rgba(255,255,255,.5);
+}
+
+/* ================================================================
+   UTILIDADES GENERALES
+================================================================ */
+@keyframes fadein {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes fadeout {
+  from { opacity: 1; } to { opacity: 0; }
+}
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media (max-width: 600px) {
+  #loc-center { flex-direction: column; align-items: center; }
+  .nucleus-wrap { margin-bottom: 0; padding-bottom: 0; }
+  .timeline-wrap { max-height: 55vh; min-width: unset; width: 95%; }
+  .karaoke-controls { flex-wrap: wrap; justify-content: center; }
+  .kctrl-progress-wrap { width: 100%; order: 3; }
+  .polaroid { width: clamp(100px,30vw,150px) !important; }
+}
+
+@media (min-width: 1200px) {
+  .intro-heart-wrap { width: 300px; }
+  .map-center { width: 560px; }
+}
+
+/* ================================================================
+   BOTÓN DE RETORNO POR PESTAÑA (esquina superior derecha)
+================================================================ */
+.btn-back-loc {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.5rem;
+  z-index: 200;
+  background: rgba(10,0,7,.75);
+  border: 1px solid rgba(255,107,157,.35);
+  color: var(--c-blush);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: .95rem;
+  padding: .45rem 1.2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all var(--trans-fast);
+  white-space: nowrap;
+  box-shadow: 0 2px 16px rgba(0,0,0,.4);
+}
+.btn-back-loc:hover {
+  background: rgba(192,20,60,.25);
+  border-color: var(--c-pink);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(255,107,157,.3);
+}
+
+/* ================================================================
+   CONTROLES EXTRA DE KARAOKE — rebobinar y volumen
+================================================================ */
+.kctrl-rewind {
+  background: rgba(80,20,60,.2);
+  border-color: rgba(150,50,100,.4);
+  font-size: .85rem;
+  padding: .35rem 1rem;
+}
+.kctrl-rewind:hover { background: rgba(150,20,60,.35); }
+
+.kctrl-volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  flex-shrink: 0;
+}
+.kctrl-vol-icon {
+  font-size: 1.1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .2s;
+}
+.kctrl-vol-icon:hover { transform: scale(1.2); }
+
+.kctrl-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255,255,255,.15);
+  outline: none;
+  cursor: pointer;
+}
+.kctrl-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--c-pink);
+  box-shadow: 0 0 6px rgba(255,107,157,.6);
+  cursor: pointer;
+  transition: transform .15s;
+}
+.kctrl-volume::-webkit-slider-thumb:hover { transform: scale(1.3); }
+.kctrl-volume::-moz-range-thumb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: var(--c-pink);
+  border: none;
+  cursor: pointer;
+}
+
+/* Barra de progreso clickeable */
+.kctrl-progress-wrap { cursor: pointer; }
+.kctrl-progress-wrap:hover .kctrl-progress-bar {
+  background: linear-gradient(to right, var(--c-rose), var(--c-blush));
+}
+
+
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,107,157,.2); }
+
+/* ================================================================
+   CURSOR PERSONALIZADO — corazón que sigue el mouse
+================================================================ */
+/* Ocultar cursor nativo en todos los elementos interactivos */
+*, button, a, [role="button"], .zone, .zone-dot,
+.polaroid, .envelope, .dream-card, .lightbox-close,
+.letter-close, .btn-back, .btn-back-loc, .kctrl-btn,
+.kctrl-volume, .kctrl-vol-icon {
+  cursor: none !important;
+}
+
+.custom-cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 28px; height: 28px;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: transform .08s ease, opacity .2s;
+  will-change: transform;
+  mix-blend-mode: screen;
+}
+.custom-cursor svg {
+  width: 100%; height: 100%;
+  filter: drop-shadow(0 0 6px rgba(255,80,120,.8));
+  transition: filter .15s ease;
+}
+/* Crece al hacer hover sobre interactivos */
+.custom-cursor.hovering {
+  transform: translate(-50%, -50%) scale(1.6);
+}
+.custom-cursor.hovering svg {
+  filter: drop-shadow(0 0 12px rgba(255,80,120,1));
+}
+/* Se encoge al hacer click */
+.custom-cursor.clicking {
+  transform: translate(-50%, -50%) scale(.75);
+}
+/* Estela de partículas del cursor (div extra para el trail) */
+.cursor-trail {
+  position: fixed;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,107,157,.5);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  animation: trail-fade .6s ease forwards;
+}
+@keyframes trail-fade {
+  from { opacity: .7; transform: translate(-50%,-50%) scale(1);   }
+  to   { opacity: 0;  transform: translate(-50%,-50%) scale(.2); }
+}
+/* ================================================================
+   PANTALLA DE LOGIN
+================================================================ */
+#login-screen {
+  background: var(--c-bg);
+  z-index: 10;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Stage principal: contiene panel-login + divider + puerta */
+.login-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  width: min(900px, 95vw);
+  z-index: 2;
+  position: relative;
+}
+
+/* ── Panel del formulario ── */
+.login-panel {
+  flex: 1;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  animation: login-rise 1.2s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes login-rise {
+  from { opacity:0; transform: translateY(30px); }
+  to   { opacity:1; transform: translateY(0);    }
+}
+
+.login-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+}
+.login-heart-icon {
+  width: 48px;
+  filter: drop-shadow(0 0 16px rgba(200,20,60,.8));
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+.login-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 300;
+  letter-spacing: .08em;
+  color: var(--c-blush);
+}
+.login-subtitle {
+  font-size: .72rem;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.login-label {
+  font-size: .7rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+}
+.login-input {
+  background: rgba(255,150,180,.06);
+  border: 1px solid rgba(255,107,157,.25);
+  border-radius: 6px;
+  color: var(--c-text);
+  font-family: var(--font-body);
+  font-size: .95rem;
+  font-weight: 300;
+  padding: .7rem 1rem;
+  outline: none;
+  transition: border-color .3s, box-shadow .3s, background .3s;
+  cursor: none;
+}
+.login-input::placeholder { color: rgba(154,122,138,.5); }
+.login-input:focus {
+  border-color: rgba(255,107,157,.7);
+  background: rgba(255,150,180,.1);
+  box-shadow: 0 0 18px rgba(200,20,60,.2);
+}
+.login-error {
+  font-size: .8rem;
+  color: #ff6b6b;
+  min-height: 1.1em;
+  text-align: center;
+  transition: opacity .3s;
+  animation: shake-err .4s ease when-visible;
+}
+@keyframes shake-err {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-6px); }
+  40%     { transform: translateX(6px); }
+  60%     { transform: translateX(-4px); }
+  80%     { transform: translateX(4px); }
+}
+.login-btn {
+  margin-top: .4rem;
+  background: linear-gradient(135deg, rgba(192,20,60,.7), rgba(232,23,75,.7));
+  border: 1px solid rgba(255,107,157,.4);
+  border-radius: 6px;
+  color: var(--c-blush);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: .15em;
+  padding: .75rem 1.5rem;
+  cursor: none;
+  transition: background .3s, box-shadow .3s, transform .15s;
+}
+.login-btn:hover {
+  background: linear-gradient(135deg, rgba(232,23,75,.85), rgba(255,107,157,.85));
+  box-shadow: 0 0 28px rgba(200,20,60,.5);
+}
+.login-btn:active { transform: scale(.97); }
+
+/* ── Separador ── */
+.login-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 2rem;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+.login-divider-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, rgba(255,107,157,.3), transparent);
+}
+.login-divider-heart {
+  font-size: 1rem;
+  color: rgba(255,107,157,.4);
+  animation: hint-pulse 2.5s ease-in-out infinite;
+}
+
+/* ── Panel de la puerta ── */
+.door-panel {
+  flex: 1;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  animation: login-rise 1.4s cubic-bezier(.4,0,.2,1) .2s both;
+}
+.door-hint {
+  font-size: .72rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--c-muted);
+  animation: hint-pulse 2.5s ease-in-out infinite;
+  text-align: center;
+  transition: opacity .4s;
+}
+
+/* Marco de la puerta */
+.door-frame {
+  position: relative;
+  width: 160px;
+  height: 240px;
+  border: 3px solid rgba(245,200,122,.35);
+  border-radius: 60px 60px 4px 4px;
+  background: rgba(245,200,122,.04);
+  box-shadow:
+    0 0 30px rgba(245,200,122,.1),
+    inset 0 0 20px rgba(245,200,122,.04);
+  overflow: hidden;
+}
+
+/* Interior brillante (visible al abrir) */
+.door-interior {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  opacity: 0;
+  transition: opacity .6s ease .4s;
+}
+.door-interior-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 60%, rgba(255,107,157,.35) 0%, rgba(200,20,60,.1) 60%, transparent 100%);
+}
+.door-interior-text {
+  position: relative;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--c-blush);
+  letter-spacing: .1em;
+  opacity: 0;
+  transform: scale(.8);
+  transition: opacity .6s ease .9s, transform .6s ease .9s;
+}
+
+/* Hoja de la puerta */
+.door-wrap {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform 1.4s cubic-bezier(.4,0,.2,1);
+}
+.door-leaf {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, #1a0015 0%, #120010 60%, #0a0007 100%);
+  border-radius: 58px 58px 2px 2px;
+  border-right: 2px solid rgba(245,200,122,.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  padding: 1.2rem .8rem;
+  overflow: hidden;
+}
+.door-leaf::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid rgba(245,200,122,.12);
+  border-radius: 52px 52px 2px 2px;
+  pointer-events: none;
+}
+.door-panel-top,
+.door-panel-bot {
+  width: 70%;
+  border: 1px solid rgba(245,200,122,.15);
+  border-radius: 4px;
+}
+.door-panel-top { height: 70px; }
+.door-panel-bot { height: 50px; }
+
+.door-deco-heart {
+  font-size: 1.2rem;
+  color: rgba(245,200,122,.3);
+}
+
+/* Perilla */
+.door-knob-wrap {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.door-knob {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff5c0, #f5c87a, #c8963c);
+  box-shadow: 0 0 8px rgba(245,200,122,.6);
+}
+
+/* Cerradura */
+.door-keyhole {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 34px;
+  transition: filter .3s;
+}
+.door-keyhole.unlocked {
+  filter: drop-shadow(0 0 8px rgba(245,200,122,1));
+}
+
+/* Estado abierto */
+.door-wrap.open {
+  transform: perspective(600px) rotateY(-78deg);
+}
+.door-wrap.open + .door-interior {
+  opacity: 1;
+}
+.door-wrap.open + .door-interior .door-interior-text {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ── Llave flotante ── */
+.key-float {
+  position: fixed;
+  width: 90px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  filter: drop-shadow(0 0 10px rgba(245,200,122,.9));
+  transition: filter .3s;
+  /* posición inicial: centro del formulario, se ajusta via JS */
+  top: 50%;
+  left: 25%;
+  transform: translate(-50%, -50%);
+}
+.key-float.visible {
+  opacity: 1;
+  pointer-events: all;
+  cursor: none;
+  animation: key-appear .6s cubic-bezier(.4,0,.2,1) both, key-wobble 2s ease-in-out .7s infinite;
+}
+.key-float.dragging {
+  animation: none !important;
+  filter: drop-shadow(0 0 20px rgba(245,200,122,1));
+  opacity: 1;
+  pointer-events: all;
+}
+@keyframes key-appear {
+  from { opacity:0; transform: translate(-50%,-50%) scale(.3) rotate(-30deg); }
+  to   { opacity:1; transform: translate(-50%,-50%) scale(1)  rotate(0deg);   }
+}
+@keyframes key-wobble {
+  0%,100% { transform: translate(-50%,-50%) rotate(0deg);   }
+  25%     { transform: translate(-50%,-50%) rotate(8deg);  }
+  75%     { transform: translate(-50%,-50%) rotate(-8deg); }
+}
+
+/* Cuando la llave vuela sola hacia la puerta */
+.key-float.flying {
+  animation: none !important;
+  pointer-events: none;
+  transition: top .9s cubic-bezier(.4,0,.2,1), left .9s cubic-bezier(.4,0,.2,1), transform .9s, opacity .3s ease .8s;
+  opacity: 0 !important;
+}
+
+/* Keyhole shake cuando contraseña incorrecta */
+@keyframes keyhole-shake {
+  0%,100% { transform: translateX(-50%) rotate(0deg); }
+  20%     { transform: translateX(calc(-50% - 4px)) rotate(-10deg); }
+  40%     { transform: translateX(calc(-50% + 4px)) rotate(10deg); }
+  60%     { transform: translateX(calc(-50% - 3px)) rotate(-6deg); }
+  80%     { transform: translateX(calc(-50% + 3px)) rotate(6deg); }
+}
+.door-keyhole.shake {
+  animation: keyhole-shake .5s ease;
+}
+
+/* Canvas del login */
+#login-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Responsive: en móvil apilar verticalmente */
+@media (max-width: 640px) {
+  .login-stage {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1rem;
+    overflow-y: auto;
+    max-height: 100vh;
+  }
+  .login-divider {
+    flex-direction: row;
+    padding: 0;
+    gap: .8rem;
+  }
+  .login-divider-line {
+    width: 60px;
+    height: 1px;
+  }
+  .door-panel { max-width: 200px; }
+}
+
+.map-title {
+  position: absolute;
+  top: 1%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--c-blush);
+  letter-spacing: .12em;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 3;
+  animation: hint-pulse 3s ease-in-out infinite;
+}
